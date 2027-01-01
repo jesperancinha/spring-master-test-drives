@@ -4,6 +4,8 @@ import io.kotest.matchers.collections.shouldHaveSize
 import org.jesperancinha.console.consolerizer.console.ConsolerizerComposer
 import org.jesperancinha.smtd.furniture.model.Case
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.parallel.Execution
+import org.junit.jupiter.api.parallel.ExecutionMode.SAME_THREAD
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT
@@ -11,6 +13,7 @@ import org.springframework.test.context.ActiveProfiles
 
 @ActiveProfiles("aspectj")
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@Execution(SAME_THREAD)
 open class CaseServiceAspectJTest @Autowired constructor(
     private val caseService: CaseService
 ) {
@@ -22,7 +25,7 @@ open class CaseServiceAspectJTest @Autowired constructor(
     @Test
     open fun insertCaseStartNonTransactional() {
         val case = Case(
-            id = -1L,
+            id = null,
             designation = "Book case 2",
             weight = 230
         )

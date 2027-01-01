@@ -10,7 +10,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <name>JEORG-SMTD :: GM Client</name>
+    <name>Spring Test Drive :: GM Client</name>
 
     <artifactId>client</artifactId>
 
@@ -48,6 +48,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

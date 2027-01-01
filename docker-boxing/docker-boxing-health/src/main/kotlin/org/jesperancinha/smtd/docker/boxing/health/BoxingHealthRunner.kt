@@ -12,9 +12,6 @@ import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.TimeUnit
 
-/**
- * Created by jofisaes on 31/03/2022
- */
 @SpringBootApplication
 @RestController
 class BoxingHealthRunner : ApplicationRunner {
@@ -30,7 +27,7 @@ class BoxingHealthRunner : ApplicationRunner {
         val startup = LocalDateTime.now()
     }
 
-    override fun run(args: ApplicationArguments?) {
+    override fun run(args: ApplicationArguments) {
         logger.info("Service started -> ${LocalDateTime.now()}")
         logger.info("Time Elapsed -> ${ChronoUnit.MILLIS.between(startup, LocalDateTime.now())} ms")
     }
